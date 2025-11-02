@@ -2,18 +2,22 @@ import 'package:bee_chem/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class EmailTextField extends StatelessWidget {
+class LoginTextfield extends StatelessWidget {
   final TextEditingController? controller;
   final String? hintText;
-  final bool? obscureText;
+  final bool obscureText;
   final IconData? prefixIcon;
+  final String? Function(String?)? validator;
+  final IconButton? suffixIcon;
 
-  const EmailTextField({
+  const LoginTextfield({
     super.key,
     this.controller,
     this.hintText,
     this.obscureText = false,
     this.prefixIcon,
+    this.validator,
+    this.suffixIcon,
   });
 
   @override
@@ -23,42 +27,33 @@ class EmailTextField extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.scaffoldBg,
-              borderRadius: BorderRadius.circular(50.r),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.appTextColor.withOpacity(0.2),
-                  blurRadius: 10.r,
-                  offset: const Offset(2, 4),
-                ),
-              ],
-            ),
-            child: TextField(
+          Card(
+            elevation: 5,
+            child: TextFormField(
               controller: controller,
-              obscureText: obscureText ?? false,
+              obscureText: obscureText,
+              validator: validator,
               decoration: InputDecoration(
+                filled: true,
+                fillColor: AppColors.scaffoldBg,
                 hintText: hintText ?? "Text",
                 hintStyle: Theme.of(context).textTheme.bodyMedium,
-                border: InputBorder.none,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(50.r),
+                  borderSide: BorderSide.none,
+                ),
                 contentPadding: EdgeInsets.only(
                   left: 80.w,
                   right: 24.w,
                   top: 10.h,
                 ),
-                suffixIcon: (obscureText ?? false)
-                    ? Icon(
-                        Icons.visibility_outlined,
-                        color: AppColors.appTextColor,
-                      )
-                    : SizedBox(),
+                suffixIcon: suffixIcon,
               ),
             ),
           ),
           Positioned(
-            left: 2.w,
-            top: (45.h - 60.w) / 2,
+            left: -2.w,
+            top: (55.h - 60.w) / 2,
             child: Container(
               width: 60.w,
               height: 60.w,

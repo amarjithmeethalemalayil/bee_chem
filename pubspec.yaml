@@ -13,6 +13,12 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   flutter_screenutil: ^5.9.3
+  fpdart: ^1.2.0
+  http: ^1.5.0
+  flutter_bloc: ^9.1.1
+  shared_preferences: ^2.5.3
+  flutter_dotenv: 6.0.0
+  get_it: ^8.3.0
 
 dev_dependencies:
   flutter_test:
@@ -27,6 +33,7 @@ flutter:
   assets:
     - assets/images/
     - assets/fonts/
+    - .env
 
 
   fonts:
