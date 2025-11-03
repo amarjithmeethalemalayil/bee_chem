@@ -1,8 +1,10 @@
 import 'package:bee_chem/core/di_container.dart';
 import 'package:bee_chem/core/theme/app_theme.dart';
+import 'package:bee_chem/features/adduser/presentation/cubit/add_user_form_cubit.dart';
 import 'package:bee_chem/features/auth/presentation/bloc/login_bloc.dart';
 import 'package:bee_chem/features/auth/presentation/pages/login_page.dart';
 import 'package:bee_chem/features/home/presentation/bloc/fetch_user_bloc.dart';
+import 'package:bee_chem/features/adduser/presentation/bloc/add_user_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -29,6 +31,8 @@ class MyApp extends StatelessWidget {
           providers: [
             BlocProvider<LoginBloc>(create: (_) => sl<LoginBloc>()),
             BlocProvider<FetchUserBloc>(create: (_) => sl<FetchUserBloc>()),
+            BlocProvider<AddUserBloc>(create: (_) => sl<AddUserBloc>()),
+            BlocProvider<AddUserFormCubit>(create: (_) => AddUserFormCubit()),
           ],
           child: MaterialApp(
             theme: AppTheme.lightTheme,

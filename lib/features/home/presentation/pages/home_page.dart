@@ -1,5 +1,6 @@
 import 'package:bee_chem/core/asset_helper/asset_helper.dart';
 import 'package:bee_chem/core/theme/app_colors.dart';
+import 'package:bee_chem/features/adduser/presentation/pages/add_user.dart';
 import 'package:bee_chem/features/home/presentation/bloc/fetch_user_bloc.dart';
 import 'package:bee_chem/features/home/presentation/widgets/personal_card.dart';
 import 'package:flutter/material.dart';
@@ -73,7 +74,12 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AddUserPage()),
+          );
+        },
         backgroundColor: AppColors.primaryColor,
         child: const Icon(Icons.add, color: AppColors.appTextColor),
       ),
