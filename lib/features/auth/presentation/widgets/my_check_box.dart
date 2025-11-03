@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:bee_chem/core/theme/app_colors.dart'; // Make sure to import your AppColors
+import 'package:bee_chem/core/theme/app_colors.dart';
 
 class MyCheckBox extends StatelessWidget {
   final bool value;
@@ -17,7 +17,7 @@ class MyCheckBox extends StatelessWidget {
         (states) => BorderSide(
           color: states.contains(WidgetState.selected)
               ? AppColors.primaryColor
-              : AppColors.primaryColor.withOpacity(0.5),
+              : AppColors.primaryColor.withValues(alpha: 0.5),
           width: 2,
         ),
       ),

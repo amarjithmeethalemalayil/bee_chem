@@ -1,4 +1,5 @@
 import 'package:bee_chem/core/utils/save_data.dart';
+import 'package:bee_chem/core/utils/save_token.dart';
 import 'package:bee_chem/features/auth/domain/entity/user_entity.dart';
 import 'package:bee_chem/features/auth/domain/usecase/login_usecase.dart';
 import 'package:flutter/material.dart';
@@ -9,10 +10,12 @@ part 'login_state.dart';
 
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final LoginUseCase loginUseCase;
+  final SecureStorageHelper secureStorageHelper;
   bool _isPasswordVisible = false;
   bool _isChecked = false;
 
-  LoginBloc({required this.loginUseCase}) : super(LoginInitial()) {
+  LoginBloc({required this.loginUseCase, required this.secureStorageHelper})
+    : super(LoginInitial()) {
     on<LoginTapped>(_onLoginTapped);
     on<ShowPasswordToggled>(_onShowPasswordToggled);
     on<CheckboxToggled>(_onCheckboxToggled);
@@ -24,16 +27,24 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   ) async {
     emit(LoginLoading());
     final result = await loginUseCase(event.email, event.password);
-    result.fold((failure) => emit(LoginFailure(failure)), (user) {
-      if (user.accessToken!.isNotEmpty) {
-        if (_isChecked) {
-          saveEmail(event.email);
+
+    await result.fold(
+      (failure) async {
+        emit(LoginFailure(failure));
+      },
+      (user) async {
+        if (user.accessToken != null && user.accessToken!.isNotEmpty) {
+          await secureStorageHelper.saveToken(user.accessToken!);
+          if (_isChecked) {
+            await SaveData.saveString(event.email);
+          }
+          await secureStorageHelper.getToken();
+          emit(LoginSuccess(user));
+        } else {
+          emit(LoginFailure("There is an issue! Try Again"));
         }
-        emit(LoginSuccess(user));
-      } else {
-        emit(LoginFailure("There is an issue! Try Again"));
-      }
-    });
+      },
+    );
   }
 
   void _onShowPasswordToggled(
@@ -42,10 +53,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   ) {
     _isPasswordVisible = event.isPasswordVisible;
     emit(PasswordVisibilityToggled(_isPasswordVisible));
-  }
-
-  Future<void> saveEmail(String email) async {
-    await SaveData.saveString(email);
   }
 
   void _onCheckboxToggled(CheckboxToggled event, Emitter<LoginState> emit) {

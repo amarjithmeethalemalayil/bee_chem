@@ -21,12 +21,13 @@ class LoginDataSourceImpl implements LoginDataSource {
     String email,
     String password,
   ) async {
-    final baseUrl = dotenv.env['BASE_URL'];
-    final url = Uri.parse(baseUrl!);
+    final url = dotenv.env['BASE_URL'];
+    final baseUrl = '${url}login';
+    final myUrl = Uri.parse(baseUrl);
     final headers = {'Accept': 'application/json'};
     final body = {'email': email, 'password': password, 'mob_user': '1'};
     try {
-      final response = await client.post(url, headers: headers, body: body);
+      final response = await client.post(myUrl, headers: headers, body: body);
       if (response.statusCode == 200) {
         final jsonResponse = jsonDecode(response.body);
         final user = UserResponseModel.fromJson(jsonResponse);

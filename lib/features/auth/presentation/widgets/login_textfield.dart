@@ -62,7 +62,7 @@ class LoginTextfield extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.appTextColor.withOpacity(0.2),
+                    color: AppColors.appTextColor.withValues(alpha: 0.2),
                     blurRadius: 10,
                     offset: const Offset(2, 4),
                   ),

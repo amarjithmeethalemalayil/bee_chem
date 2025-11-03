@@ -7,4 +7,5 @@ class AppColors {
   static const primaryColor = Color.fromARGB(255, 239, 194, 47);
   static const errorColor = Colors.red;
   static const successColor = Colors.green;
+  static const transparentColor = Colors.transparent;
 }

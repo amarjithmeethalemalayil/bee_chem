@@ -9,15 +9,4 @@ class UserModel extends UserEntity {
     lastName = json['last_name'];
     profileImageUrl = json['profile_image_url'];
   }
-
-  // Map<String, dynamic> toJson() {
-  //   final Map<String, dynamic> data = <String, dynamic>{};
-  //   data['id'] = id;
-  //   data['role_id'] = roleId;
-  //   data['role'] = role;
-  //   data['first_name'] = firstName;
-  //   data['last_name'] = lastName;
-  //   data['profile_image_url'] = profileImageUrl;
-  //   return data;
-  // }
 }

@@ -2,6 +2,7 @@ import 'package:bee_chem/core/di_container.dart';
 import 'package:bee_chem/core/theme/app_theme.dart';
 import 'package:bee_chem/features/auth/presentation/bloc/login_bloc.dart';
 import 'package:bee_chem/features/auth/presentation/pages/login_page.dart';
+import 'package:bee_chem/features/home/presentation/bloc/fetch_user_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -24,8 +25,11 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return BlocProvider(
-          create: (_) => sl<LoginBloc>(),
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider<LoginBloc>(create: (_) => sl<LoginBloc>()),
+            BlocProvider<FetchUserBloc>(create: (_) => sl<FetchUserBloc>()),
+          ],
           child: MaterialApp(
             theme: AppTheme.lightTheme,
             debugShowCheckedModeBanner: false,
